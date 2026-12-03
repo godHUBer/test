@@ -40,7 +40,7 @@ export function Hero() {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-8 inline-flex items-center gap-3 rounded-full border border-slate-300/20 bg-[#0D1B2A]/80 px-4 py-1.5 text-xs font-medium tracking-[0.14em] text-[#B0C4DE] backdrop-blur-sm uppercase"
+          className="mb-8 inline-flex items-center gap-3 rounded-full border border-slate-300/20 bg-[#0D1B2A]/88 px-4 py-1.5 text-xs font-medium tracking-[0.14em] text-[#B0C4DE] uppercase"
         >
           {/* Mini glowing full-moon phase indicator */}
           <span className="relative flex h-3 w-3 items-center justify-center">

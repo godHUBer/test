@@ -101,6 +101,9 @@ function buildPinePath(p: PineSpec, baseY: number): string {
   return parts.join(' ');
 }
 
+const MID_PINES_PATH = MID_PINES.map((p) => buildPinePath(p, 240)).join(' ');
+const FORE_PINES_PATH = FORE_PINES.map((p) => buildPinePath(p, 228)).join(' ');
+
 export function NightSkyBackground() {
   const starLayerRef = useRef<HTMLDivElement>(null);
   const moonLayerRef = useRef<HTMLDivElement>(null);
@@ -220,25 +223,41 @@ export function NightSkyBackground() {
         />
       </div>
 
-      {/* Realistic, Peaceful Shining Full Moon in upper-right sky */}
+      {/* Realistic, Glossy Shining Full Moon in upper-right sky */}
       <div
         ref={moonLayerRef}
         className="absolute right-[5%] top-[6%] sm:right-[10%] sm:top-[8%] will-change-transform"
       >
         <div className="animate-moon-float relative h-20 w-20 sm:h-36 sm:w-36">
-          <div className="animate-moon-glow absolute -inset-24 rounded-full bg-[radial-gradient(circle,rgba(248,249,250,0.22)_0%,rgba(216,228,242,0.12)_32%,rgba(176,196,222,0.05)_55%,transparent_74%)]" />
+          {/* Vast atmospheric night-sky scattering bloom (zero blur filter) */}
+          <div className="animate-moon-glow absolute -inset-40 sm:-inset-56 rounded-full bg-[radial-gradient(circle,rgba(248,249,250,0.22)_0%,rgba(214,230,248,0.12)_24%,rgba(148,176,212,0.05)_46%,transparent_72%)]" />
+
+          {/* Subtle breathing atmospheric ice-crystal lunar corona ring */}
           <div
-            className="animate-moon-shimmer absolute -inset-20 rounded-full"
+            className="animate-moon-corona absolute -inset-24 sm:-inset-32 rounded-full"
             style={{
               background:
-                'conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(248,249,250,0.16) 18deg, transparent 45deg, transparent 90deg, rgba(176,196,222,0.14) 110deg, transparent 138deg, transparent 180deg, rgba(248,249,250,0.15) 202deg, transparent 228deg, transparent 270deg, rgba(176,196,222,0.13) 292deg, transparent 322deg)',
-              maskImage: 'radial-gradient(circle, black 30%, transparent 70%)',
-              WebkitMaskImage: 'radial-gradient(circle, black 30%, transparent 70%)',
+                'radial-gradient(circle, transparent 42%, rgba(226,238,252,0.09) 56%, rgba(176,196,222,0.12) 64%, rgba(255,215,130,0.04) 70%, transparent 78%)',
             }}
           />
-          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(253,254,254,0.28)_42%,rgba(220,232,245,0.08)_62%,transparent_74%)]" />
+
+          {/* Glossy tight pearlescent bloom hugging the lunar rim */}
+          <div className="absolute -inset-8 sm:-inset-10 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.45)_38%,rgba(235,244,255,0.22)_54%,rgba(176,196,222,0.06)_68%,transparent_76%)]" />
+
           <RealisticMoon />
-          <div className="animate-moon-wisp pointer-events-none absolute -inset-x-10 top-[36%] h-10 bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgba(176,196,222,0.18)_0%,transparent_72%)]" />
+
+          {/* Delicate glossy specular rim highlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full border border-white/35"
+            style={{
+              background:
+                'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 38%, transparent 65%)',
+            }}
+          />
+
+          {/* Soft translucent cloud veil gliding calmly across the moon */}
+          <div className="animate-moon-wisp pointer-events-none absolute -inset-x-10 top-[36%] h-10 bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgba(176,196,222,0.16)_0%,transparent_72%)]" />
         </div>
       </div>
 
@@ -402,15 +421,12 @@ export function NightSkyBackground() {
       >
         <svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="h-full w-full">
           <rect x="0" y="218" width="1440" height="45" fill="#06101E" />
-          {MID_PINES.map((p, idx) => (
-            <path
-              key={idx}
-              d={buildPinePath(p, 240)}
-              fill="#06101E"
-              stroke="rgba(176, 196, 222, 0.2)"
-              strokeWidth="0.8"
-            />
-          ))}
+          <path
+            d={MID_PINES_PATH}
+            fill="#06101E"
+            stroke="rgba(176, 196, 222, 0.2)"
+            strokeWidth="0.8"
+          />
         </svg>
       </div>
 
@@ -421,15 +437,12 @@ export function NightSkyBackground() {
       >
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="h-full w-full">
           <rect x="0" y="205" width="1440" height="40" fill="#030710" />
-          {FORE_PINES.map((p, idx) => (
-            <path
-              key={idx}
-              d={buildPinePath(p, 228)}
-              fill="#030710"
-              stroke="rgba(220, 232, 245, 0.16)"
-              strokeWidth="0.9"
-            />
-          ))}
+          <path
+            d={FORE_PINES_PATH}
+            fill="#030710"
+            stroke="rgba(220, 232, 245, 0.16)"
+            strokeWidth="0.9"
+          />
         </svg>
 
         {/* Roaming glowing forest insects / fireflies drifting organically around trees */}

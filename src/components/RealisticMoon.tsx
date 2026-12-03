@@ -53,7 +53,6 @@ function generateCraters(count: number): Crater[] {
       bright: hash2D(i, 13.7),
     });
   }
-  // Prominent Tycho & Copernicus ray craters
   craters.push({ x: 0.08, y: 0.54, r: 0.055, bright: 1.0 });
   craters.push({ x: -0.34, y: -0.06, r: 0.048, bright: 0.95 });
   return craters;
@@ -65,7 +64,7 @@ export function RealisticMoon() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const size = 260;
+    const size = 280;
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d');
@@ -75,13 +74,12 @@ export function RealisticMoon() {
     const data = img.data;
     const cx = size / 2;
     const cy = size / 2;
-    const radius = size * 0.46;
-    const craters = generateCraters(68);
+    const radius = size * 0.47;
+    const craters = generateCraters(72);
 
-    // Subtle light direction for spherical shading (full moon with gentle 3D relief)
-    const lx = -0.22;
-    const ly = -0.25;
-    const lz = 0.94;
+    const lx = -0.16;
+    const ly = -0.2;
+    const lz = 0.966;
 
     for (let py = 0; py < size; py++) {
       for (let px = 0; px < size; px++) {
@@ -96,28 +94,23 @@ export function RealisticMoon() {
         }
 
         const z = Math.sqrt(1 - r2);
+        const u = dx / (0.66 + 0.34 * z);
+        const v = dy / (0.66 + 0.34 * z);
 
-        // Spherical UV distortion so texture wraps naturally around the globe
-        const u = dx / (0.65 + 0.35 * z);
-        const v = dy / (0.65 + 0.35 * z);
+        // High-contrast lunar maria & bright highland detail
+        const mariaNoise = fbm(u * 2.15 + 4.2, v * 2.15 + 1.7, 5);
+        const detailNoise = fbm(u * 11.5 + 12.1, v * 11.5 + 8.4, 4);
+        const microGrain = hash2D(px * 0.7, py * 0.7) * 0.035;
 
-        // Large-scale lunar maria (dark basaltic plains)
-        const mariaNoise = fbm(u * 2.1 + 4.2, v * 2.1 + 1.7, 5);
-        const detailNoise = fbm(u * 10.5 + 12.1, v * 10.5 + 8.4, 4);
-        const microGrain = hash2D(px * 0.7, py * 0.7) * 0.04;
-
-        // Bias maria slightly toward top-left & upper-right like Earth's real full moon
         const mariaBias =
-          Math.exp(-((dx + 0.25) ** 2 + (dy + 0.15) ** 2) * 2.6) * 0.18 +
-          Math.exp(-((dx - 0.26) ** 2 + (dy + 0.08) ** 2) * 3.8) * 0.16 +
-          Math.exp(-((dx - 0.05) ** 2 + (dy + 0.32) ** 2) * 5.0) * 0.12;
+          Math.exp(-((dx + 0.25) ** 2 + (dy + 0.15) ** 2) * 2.6) * 0.22 +
+          Math.exp(-((dx - 0.26) ** 2 + (dy + 0.08) ** 2) * 3.8) * 0.19 +
+          Math.exp(-((dx - 0.05) ** 2 + (dy + 0.32) ** 2) * 5.0) * 0.15;
 
-        const mariaMask = Math.max(0, Math.min(1, (mariaNoise - mariaBias - 0.34) * 2.8));
+        const mariaMask = Math.max(0, Math.min(1, (mariaNoise - mariaBias - 0.31) * 3.0));
 
-        // Base lunar albedo (bright highlands vs darker maria)
-        let albedo = 0.56 + mariaMask * 0.31 + (detailNoise - 0.5) * 0.14 + microGrain;
+        let albedo = 0.5 + mariaMask * 0.42 + (detailNoise - 0.5) * 0.14 + microGrain;
 
-        // Add realistic craters & sunlit rims
         for (let c = 0; c < craters.length; c++) {
           const cr = craters[c];
           const cdx = dx - cr.x;
@@ -126,43 +119,41 @@ export function RealisticMoon() {
           if (dist < cr.r * 1.45) {
             const norm = dist / cr.r;
             if (norm < 0.78) {
-              // Subtle shaded crater floor
-              albedo -= (1 - norm / 0.78) * 0.07;
+              albedo -= (1 - norm / 0.78) * 0.08;
             } else if (norm < 1.1) {
-              // Bright ejecta rim
               const rim = 1 - Math.abs(norm - 0.94) / 0.16;
-              albedo += Math.max(0, rim) * (0.08 + cr.bright * 0.09);
+              albedo += Math.max(0, rim) * (0.1 + cr.bright * 0.11);
             }
           }
         }
 
-        // Tycho bright ejecta ray burst near bottom-center
+        // Prominent gleaming Tycho ejecta ray burst
         const tychoDx = dx - 0.08;
         const tychoDy = dy - 0.54;
         const tychoDist = Math.sqrt(tychoDx * tychoDx + tychoDy * tychoDy);
-        if (tychoDist > 0.03 && tychoDist < 0.72) {
+        if (tychoDist > 0.02 && tychoDist < 0.75) {
           const angle = Math.atan2(tychoDy, tychoDx);
           const rays = Math.pow(Math.max(0, Math.sin(angle * 7 + 0.8)), 6);
-          const falloff = Math.max(0, 1 - tychoDist / 0.72);
-          albedo += rays * falloff * 0.14;
+          const falloff = Math.max(0, 1 - tychoDist / 0.75);
+          albedo += rays * falloff * 0.18;
         }
 
         albedo = Math.max(0.28, Math.min(1.0, albedo));
 
-        // Soft full-moon Lommel-Seeliger + limb darkening illumination
-        const ndotl = Math.max(0.25, dx * lx + dy * ly + z * lz);
-        const limb = Math.pow(z, 0.28);
-        const light = (0.72 + 0.28 * ndotl) * limb;
+        // Full-moon opposition surge: crisp luminous surface almost all the way to the rim
+        const ndotl = Math.max(0.45, dx * lx + dy * ly + z * lz);
+        const oppositionSurge = Math.pow(z, 0.12);
+        const rimGlow = Math.pow(1 - z, 3.2) * 0.14;
+        const light = (0.82 + 0.18 * ndotl) * oppositionSurge + rimGlow;
 
-        // Warm pearlescent-silver lunar tint
-        const lum = Math.min(255, albedo * light * 265);
-        const r = Math.min(255, lum * 1.01);
-        const g = Math.min(255, lum * 1.0);
-        const b = Math.min(255, lum * 0.96);
+        // Bright glossy pearlescent silver-white moonlight
+        const lum = Math.min(255, albedo * light * 282);
+        const r = Math.min(255, lum * 1.02);
+        const g = Math.min(255, lum * 1.01);
+        const b = Math.min(255, lum * 0.99);
 
-        // Anti-aliased soft edge
         const edgeAlpha =
-          r2 > 0.97 ? Math.max(0, Math.min(255, ((1 - r2) / 0.03) * 255)) : 255;
+          r2 > 0.972 ? Math.max(0, Math.min(255, ((1 - r2) / 0.028) * 255)) : 255;
 
         data[idx] = r;
         data[idx + 1] = g;

@@ -52,7 +52,7 @@ export function CustomCursor() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let width = window.innerWidth;
     let height = window.innerHeight;
 
@@ -174,6 +174,7 @@ export function CustomCursor() {
       visible = false;
       isPointerDown = false;
       charge = 0;
+      ctx.clearRect(0, 0, width, height);
     };
 
     window.addEventListener('resize', resize, { passive: true });
@@ -183,7 +184,37 @@ export function CustomCursor() {
     document.addEventListener('mouseleave', handleLeave);
 
     let rafId = 0;
+    let running = false;
     let time = 0;
+    let idleTicks = 0;
+
+    const ensureRunning = () => {
+      idleTicks = 0;
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onMoveWake = (e: PointerEvent) => {
+      handlePointerMove(e);
+      ensureRunning();
+    };
+    const onDownWake = (e: PointerEvent) => {
+      handlePointerDown(e);
+      ensureRunning();
+    };
+    const onUpWake = (e: PointerEvent) => {
+      handlePointerUp(e);
+      ensureRunning();
+    };
+
+    window.removeEventListener('pointermove', handlePointerMove);
+    window.removeEventListener('pointerdown', handlePointerDown);
+    window.removeEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointermove', onMoveWake, { passive: true });
+    window.addEventListener('pointerdown', onDownWake, { passive: true });
+    window.addEventListener('pointerup', onUpWake, { passive: true });
 
     const drawLightStar = (
       x: number,
@@ -485,17 +516,34 @@ export function CustomCursor() {
       }
 
       ctx.restore();
-      rafId = requestAnimationFrame(tick);
-    };
+      const hasActiveFx =
+        dust.length > 0 ||
+        homingSparks.length > 0 ||
+        shockwaves.length > 0 ||
+        isPointerDown ||
+        ribbon.length > 2 ||
+        Math.abs(pointerX - starX) > 0.3 ||
+        Math.abs(pointerY - starY) > 0.3;
 
-    rafId = requestAnimationFrame(tick);
+      if (hasActiveFx) {
+        idleTicks = 0;
+      } else {
+        idleTicks++;
+      }
+
+      if (visible && idleTicks < 24) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        running = false;
+      }
+    };
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerdown', handlePointerDown);
-      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointermove', onMoveWake);
+      window.removeEventListener('pointerdown', onDownWake);
+      window.removeEventListener('pointerup', onUpWake);
       document.removeEventListener('mouseleave', handleLeave);
     };
   }, []);

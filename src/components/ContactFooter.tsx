@@ -65,7 +65,7 @@ export function ContactFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-300/15 bg-[#050A14]/80 backdrop-blur-sm py-8 px-4 sm:px-6">
+      <footer className="border-t border-slate-300/15 bg-[#050A14]/90 pt-8 pb-24 md:pb-8 px-4 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left text-xs text-[#B0C4DE]/80">
           <p className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FFB703]" />

@@ -48,7 +48,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#0D1B2A]/80 backdrop-blur-sm border-b border-slate-300/15 py-3.5'
+          ? 'bg-[#0D1B2A]/92 border-b border-slate-300/15 py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
@@ -92,7 +92,7 @@ export function Navbar() {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/15 bg-[#0D1B2A]/80 backdrop-blur-sm text-[#F8F9FA] active:scale-95 hover:border-[#FFB703]/45 transition-transform"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/15 bg-[#0D1B2A]/90 text-[#F8F9FA] active:scale-95 hover:border-[#FFB703]/45 transition-transform"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -106,7 +106,7 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
             aria-label="Mobile Navigation"
-            className="md:hidden overflow-hidden border-b border-slate-300/15 bg-[#0D1B2A]/95 backdrop-blur-sm"
+            className="md:hidden overflow-hidden border-b border-slate-300/15 bg-[#0D1B2A]/95"
           >
             <div className="flex flex-col px-4 py-4 space-y-1.5">
               {navLinks.map((link) => (

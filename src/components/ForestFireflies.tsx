@@ -23,7 +23,7 @@ export function ForestFireflies() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;
     let width = window.innerWidth;
     let height = Math.max(180, Math.floor(window.innerHeight * 0.28));
 

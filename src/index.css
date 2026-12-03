@@ -37,9 +37,7 @@
 
 @layer utilities {
   .glass-panel {
-    background: rgba(13, 27, 42, 0.8);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: linear-gradient(155deg, rgba(19, 38, 60, 0.88) 0%, rgba(13, 27, 42, 0.86) 100%);
     border: 1px solid rgba(203, 213, 225, 0.15);
   }
 
@@ -130,18 +128,15 @@
   }
 }
 
-@keyframes moonShimmer {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-    opacity: 0.16;
+@keyframes moonCorona {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.45;
   }
   50% {
-    transform: translate3d(0, 0, 0) rotate(180deg);
-    opacity: 0.28;
-  }
-  100% {
-    transform: translate3d(0, 0, 0) rotate(360deg);
-    opacity: 0.16;
+    transform: translate3d(0, 0, 0) scale(1.06);
+    opacity: 0.9;
   }
 }
 
@@ -168,13 +163,13 @@
 }
 
 .animate-moon-glow {
-  animation: moonGlow 9s ease-in-out infinite;
+  animation: moonGlow 7.5s ease-in-out infinite;
 }
 
 .animate-moon-wisp {
   animation: moonWisp 20s ease-in-out infinite;
 }
 
-.animate-moon-shimmer {
-  animation: moonShimmer 48s linear infinite;
+.animate-moon-corona {
+  animation: moonCorona 11s ease-in-out infinite;
 }

@@ -41,7 +41,7 @@ export function Skills() {
 
           {/* Interactive category filter pills */}
           <Reveal direction="right">
-            <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-slate-300/15 bg-[#0D1B2A]/80 backdrop-blur-sm p-1.5">
+            <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-slate-300/15 bg-[#0D1B2A]/88 p-1.5">
               {FILTERS.map((tab) => {
                 const active = filter === tab;
                 return (

@@ -34,24 +34,24 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px 40px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const hOffset = isSmallScreen ? 16 : 48;
-  const vOffset = isSmallScreen ? 16 : yOffset;
+  const hOffset = isSmallScreen ? 16 : 32;
+  const vOffset = isSmallScreen ? 14 : yOffset;
 
   const hiddenTransform =
     direction === 'left'
-      ? `translate3d(-${hOffset}px, 0, 0) scale(0.98)`
+      ? `translate3d(-${hOffset}px, 0, 0)`
       : direction === 'right'
-        ? `translate3d(${hOffset}px, 0, 0) scale(0.98)`
+        ? `translate3d(${hOffset}px, 0, 0)`
         : direction === 'scale'
-          ? 'translate3d(0, 14px, 0) scale(0.95)'
-          : `translate3d(0, ${vOffset}px, 0) scale(0.98)`;
+          ? 'translate3d(0, 14px, 0) scale(0.96)'
+          : `translate3d(0, ${vOffset}px, 0)`;
 
   return (
     <div
@@ -61,9 +61,9 @@ export function Reveal({
         opacity: visible ? 1 : 0,
         transform: visible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
         transitionProperty: 'transform, opacity',
-        transitionDuration: isSmallScreen ? '700ms' : '1000ms',
+        transitionDuration: isSmallScreen ? '520ms' : '680ms',
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        transitionDelay: `${Math.round((isSmallScreen ? delay * 0.6 : delay) * 1000)}ms`,
+        transitionDelay: `${Math.round((isSmallScreen ? delay * 0.45 : delay * 0.7) * 1000)}ms`,
         willChange: settled ? 'auto' : 'transform, opacity',
       }}
       className={className}
@@ -158,8 +158,9 @@ export function TechCard({ children, className = '' }: TechCardProps) {
     <motion.div
       onMouseMove={handleMouseMove}
       whileHover={{ y: -6, scale: 1.012 }}
+      whileTap={{ scale: 0.985 }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className={`group relative overflow-hidden rounded-2xl bg-[#0D1B2A]/80 backdrop-blur-sm border border-slate-300/15 transition-colors duration-300 hover:border-[#FFB703]/55 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl bg-[#0D1B2A]/88 border border-slate-300/15 shadow-[0_8px_30px_rgba(3,7,15,0.45)] transition-colors duration-300 hover:border-[#FFB703]/55 active:border-[#FFB703]/55 ${className}`}
     >
       {/* Interactive pointer-tracking moonlight/amber spotlight (zero re-render) */}
       <div
@@ -228,7 +229,7 @@ export function MagneticButton({
   const baseStyles =
     variant === 'primary'
       ? 'bg-[#F8F9FA] text-[#050A14] hover:bg-white hover:shadow-[0_0_24px_rgba(255,183,3,0.34)]'
-      : 'bg-[#0D1B2A]/80 backdrop-blur-sm border border-slate-300/15 text-[#F8F9FA] hover:border-[#FFB703]/55 hover:bg-[#0D1B2A]/95';
+      : 'bg-[#0D1B2A]/88 border border-slate-300/15 text-[#F8F9FA] hover:border-[#FFB703]/55 hover:bg-[#13263B]/95';
 
   const content = (
     <motion.div
