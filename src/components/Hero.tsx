@@ -7,24 +7,23 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-16"
+      className="relative flex min-h-[100dvh] sm:min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-24 pb-20 sm:pb-16"
     >
       {/* Celestial Moon-Interface Orbital Rings */}
       <motion.div
         aria-hidden="true"
         animate={{ rotate: 360 }}
         transition={{ repeat: Infinity, duration: 54, ease: 'linear' }}
-        className="pointer-events-none absolute h-[420px] w-[420px] sm:h-[600px] sm:w-[600px] rounded-full border border-dashed border-[#B0C4DE]/15"
+        className="pointer-events-none absolute h-[290px] w-[290px] sm:h-[600px] sm:w-[600px] rounded-full border border-dashed border-[#B0C4DE]/15"
       >
-        {/* Orbiting micro-moonlet on outer ring */}
-        <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#FFFFFF_0%,#B0C4DE_70%,#778DA9_100%)] shadow-[0_0_12px_rgba(248,249,250,0.8)]" />
+        <span className="absolute -top-1.5 left-1/2 h-2.5 w-2.5 sm:h-3 sm:w-3 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#FFFFFF_0%,#B0C4DE_70%,#778DA9_100%)] shadow-[0_0_12px_rgba(248,249,250,0.8)]" />
       </motion.div>
 
       <motion.div
         aria-hidden="true"
         animate={{ rotate: -360 }}
         transition={{ repeat: Infinity, duration: 72, ease: 'linear' }}
-        className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[460px] sm:w-[460px] rounded-full border border-[#FFB703]/15"
+        className="pointer-events-none absolute h-[220px] w-[220px] sm:h-[460px] sm:w-[460px] rounded-full border border-[#FFB703]/15"
       >
         <span className="absolute top-1/2 -right-1 h-2 w-2 -translate-y-1/2 rounded-full bg-[#FFB703] shadow-[0_0_10px_rgba(255,183,3,0.9)]" />
       </motion.div>
@@ -65,22 +64,22 @@ export function Hero() {
           {/* Subtle HUD brackets framing MANAV KALE */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-3 -left-4 sm:-left-7 h-5 w-5 border-t border-l border-[#B0C4DE]/40"
+            className="pointer-events-none absolute -top-2.5 -left-3 sm:-top-3 sm:-left-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-l border-[#B0C4DE]/40"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-3 -right-4 sm:-right-7 h-5 w-5 border-t border-r border-[#B0C4DE]/40"
+            className="pointer-events-none absolute -top-2.5 -right-3 sm:-top-3 sm:-right-7 h-4 w-4 sm:h-5 sm:w-5 border-t border-r border-[#B0C4DE]/40"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-3 -left-4 sm:-left-7 h-5 w-5 border-b border-l border-[#FFB703]/45"
+            className="pointer-events-none absolute -bottom-2.5 -left-3 sm:-bottom-3 sm:-left-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-l border-[#FFB703]/45"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-3 -right-4 sm:-right-7 h-5 w-5 border-b border-r border-[#FFB703]/45"
+            className="pointer-events-none absolute -bottom-2.5 -right-3 sm:-bottom-3 sm:-right-7 h-4 w-4 sm:h-5 sm:w-5 border-b border-r border-[#FFB703]/45"
           />
 
-          <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-bold tracking-[-0.04em] leading-[0.95]">
+          <h1 className="font-display text-[2.65rem] sm:text-7xl md:text-8xl lg:text-[7.5rem] font-bold tracking-[-0.04em] leading-[0.98]">
             <span
               className="relative inline-block bg-[radial-gradient(circle_at_38%_30%,#FFFFFF_0%,#E6EFF8_45%,#9DB4CE_85%,#6D839E_100%)] bg-clip-text text-transparent"
               style={{
@@ -104,7 +103,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-7 max-w-2xl text-base sm:text-lg md:text-xl text-[#B0C4DE] leading-relaxed font-light"
+          className="mx-auto mt-6 sm:mt-7 max-w-2xl text-sm sm:text-lg md:text-xl text-[#B0C4DE] leading-relaxed font-light px-1"
         >
           {portfolioData.identity.tagline}
         </motion.p>
@@ -113,7 +112,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          className="mx-auto mt-8 sm:mt-10 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3.5 sm:gap-4"
         >
           <MagneticButton href="#about" variant="primary">
             <span>Explore Portfolio</span>

@@ -7,6 +7,8 @@
     background-color: #050A14;
     color: #B0C4DE;
     font-family: 'Inter', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   h1,

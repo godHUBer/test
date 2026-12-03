@@ -5,17 +5,17 @@ import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
 
 export function About() {
   return (
-    <section id="about" className="relative py-24 md:py-32 px-6">
+    <section id="about" className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="About"
           title={portfolioData.about.headline}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
           {/* High-Tech Lunar Portrait Frame */}
           <Reveal direction="left" className="lg:col-span-5">
-            <TechCard className="aspect-[4/5] w-full p-6 flex flex-col items-center justify-center text-center">
+            <TechCard className="aspect-[4/3] sm:aspect-[4/5] max-w-sm mx-auto sm:max-w-none w-full p-6 flex flex-col items-center justify-center text-center">
               {/* Gentle animated vertical lunar scan beam */}
               <motion.div
                 aria-hidden="true"
@@ -55,10 +55,10 @@ export function About() {
           </Reveal>
 
           {/* Editorial Narrative */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             {portfolioData.about.paragraphs.map((paragraph, index) => (
               <Reveal key={index} direction="right" delay={index * 0.1}>
-                <p className="text-base sm:text-lg text-[#B0C4DE] leading-relaxed font-light">
+                <p className="text-[15px] sm:text-lg text-[#B0C4DE] leading-relaxed font-light">
                   {paragraph}
                 </p>
               </Reveal>

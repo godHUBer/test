@@ -19,7 +19,7 @@ export function Education() {
   });
 
   return (
-    <section id="education" className="relative py-24 md:py-32 px-6">
+    <section id="education" className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="Education"
@@ -27,7 +27,7 @@ export function Education() {
           description="A progression from CBSE schooling and open secondary education to vocational computing and specialized Artificial Intelligence studies."
         />
 
-        <div ref={timelineRef} className="relative pl-6 sm:pl-10 space-y-6">
+        <div ref={timelineRef} className="relative pl-7 sm:pl-10 space-y-5 sm:space-y-6">
           {/* Static dim track */}
           <div
             aria-hidden="true"
@@ -50,7 +50,7 @@ export function Education() {
                   {/* Timeline node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[31px] sm:-left-[47px] top-8 flex h-4 w-4 items-center justify-center rounded-full border transition-all duration-300 ${
+                    className={`absolute -left-[35px] sm:-left-[47px] top-7 sm:top-8 flex h-4 w-4 items-center justify-center rounded-full border transition-all duration-300 ${
                       isActive
                         ? 'border-[#FFB703] bg-[#FFB703] scale-110 shadow-[0_0_14px_rgba(255,183,3,0.85)]'
                         : 'border-slate-300/40 bg-[#050A14]'
@@ -62,7 +62,7 @@ export function Education() {
                   </span>
 
                   <TechCard
-                    className={`cursor-pointer p-6 sm:p-7 ${
+                    className={`cursor-pointer p-5 sm:p-7 ${
                       isActive ? 'border-[#FFB703]/50' : ''
                     }`}
                   >

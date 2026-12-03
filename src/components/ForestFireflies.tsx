@@ -39,7 +39,7 @@ export function ForestFireflies() {
     resize();
 
     const palette = ['#FFB703', '#FFE27A', '#F8F9FA', '#FFD166'];
-    const count = 26;
+    const count = width < 640 ? 14 : 26;
     const fireflies: Firefly[] = Array.from({ length: count }, (_, i) => {
       const angle = Math.random() * Math.PI * 2;
       const speed = 0.22 + Math.random() * 0.38;

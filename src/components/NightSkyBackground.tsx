@@ -223,9 +223,9 @@ export function NightSkyBackground() {
       {/* Realistic, Peaceful Shining Full Moon in upper-right sky */}
       <div
         ref={moonLayerRef}
-        className="absolute right-[7%] top-[6%] sm:right-[10%] sm:top-[8%] will-change-transform"
+        className="absolute right-[5%] top-[6%] sm:right-[10%] sm:top-[8%] will-change-transform"
       >
-        <div className="animate-moon-float relative h-28 w-28 sm:h-36 sm:w-36">
+        <div className="animate-moon-float relative h-20 w-20 sm:h-36 sm:w-36">
           <div className="animate-moon-glow absolute -inset-24 rounded-full bg-[radial-gradient(circle,rgba(248,249,250,0.22)_0%,rgba(216,228,242,0.12)_32%,rgba(176,196,222,0.05)_55%,transparent_74%)]" />
           <div
             className="animate-moon-shimmer absolute -inset-20 rounded-full"
@@ -257,7 +257,7 @@ export function NightSkyBackground() {
       {/* Sculpted 3D Himalayan Mountain Ranges with Shiny Moonlit Snow Slopes & Couloirs */}
       <div
         ref={mountainLayerRef}
-        className="absolute inset-x-0 bottom-0 h-[48vh] min-h-[290px] will-change-transform"
+        className="absolute inset-x-0 bottom-0 h-[32vh] min-h-[200px] sm:h-[48vh] sm:min-h-[290px] will-change-transform"
       >
         <svg viewBox="0 0 1440 420" preserveAspectRatio="none" className="h-full w-full">
           <defs>
@@ -398,7 +398,7 @@ export function NightSkyBackground() {
       {/* Midground Multi-Tiered Pine Forest with Moonlit Silver Rim */}
       <div
         ref={midTreeLayerRef}
-        className="absolute inset-x-0 bottom-0 h-[28vh] min-h-[190px] will-change-transform"
+        className="absolute inset-x-0 bottom-0 h-[21vh] min-h-[140px] sm:h-[28vh] sm:min-h-[190px] will-change-transform"
       >
         <svg viewBox="0 0 1440 260" preserveAspectRatio="none" className="h-full w-full">
           <rect x="0" y="218" width="1440" height="45" fill="#06101E" />
@@ -417,7 +417,7 @@ export function NightSkyBackground() {
       {/* Foreground Tall Tiered Pines with Subtle Amber/Silver Sheen & Roaming Fireflies */}
       <div
         ref={foreTreeLayerRef}
-        className="absolute inset-x-0 -bottom-4 h-[25vh] min-h-[165px] will-change-transform"
+        className="absolute inset-x-0 -bottom-4 h-[19vh] min-h-[125px] sm:h-[25vh] sm:min-h-[165px] will-change-transform"
       >
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="h-full w-full">
           <rect x="0" y="205" width="1440" height="40" fill="#030710" />

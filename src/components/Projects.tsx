@@ -7,7 +7,7 @@ export function Projects() {
   const { projects } = portfolioData;
 
   return (
-    <section id="projects" className="relative py-24 md:py-32 px-6">
+    <section id="projects" className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="Projects"
@@ -17,7 +17,7 @@ export function Projects() {
 
         {projects.length === 0 ? (
           <Reveal direction="scale">
-            <TechCard className="p-10 sm:p-14 text-center">
+            <TechCard className="p-8 sm:p-14 text-center">
               {/* Animated celestial radar / orbital beacon */}
               <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
                 <motion.span

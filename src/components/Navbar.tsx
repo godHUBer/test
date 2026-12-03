@@ -52,7 +52,7 @@ export function Navbar() {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
           href="#hero"
           className="group flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-[#F8F9FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB703] rounded"
@@ -92,7 +92,7 @@ export function Navbar() {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300/15 bg-[#0D1B2A]/80 backdrop-blur-sm text-[#F8F9FA] hover:border-[#FFB703]/45"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/15 bg-[#0D1B2A]/80 backdrop-blur-sm text-[#F8F9FA] active:scale-95 hover:border-[#FFB703]/45 transition-transform"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -108,16 +108,16 @@ export function Navbar() {
             aria-label="Mobile Navigation"
             className="md:hidden overflow-hidden border-b border-slate-300/15 bg-[#0D1B2A]/95 backdrop-blur-sm"
           >
-            <div className="flex flex-col px-6 py-4 space-y-2">
+            <div className="flex flex-col px-4 py-4 space-y-1.5">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`py-2 px-3 rounded-lg text-base transition-colors ${
+                  className={`flex min-h-[44px] items-center px-4 rounded-xl text-base transition-colors ${
                     activeId === link.id
-                      ? 'bg-[#FFB703]/10 text-[#FFB703]'
-                      : 'text-[#B0C4DE] hover:text-[#FFB703]'
+                      ? 'bg-[#FFB703]/15 text-[#FFB703] border border-[#FFB703]/30'
+                      : 'text-[#B0C4DE] hover:text-[#FFB703] active:bg-white/5'
                   }`}
                 >
                   {link.label}

@@ -28,9 +28,9 @@ export function Skills() {
       : portfolioData.skills.filter((s) => s.category === filter);
 
   return (
-    <section id="skills" className="relative py-24 md:py-32 px-6">
+    <section id="skills" className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-9 sm:mb-12 md:mb-16">
           <div className="[&>div]:mb-0">
             <SectionHeader
               eyebrow="Technical Skills"
@@ -49,7 +49,7 @@ export function Skills() {
                     key={tab}
                     type="button"
                     onClick={() => setFilter(tab)}
-                    className={`relative rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    className={`relative min-h-[40px] sm:min-h-0 rounded-xl px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-colors ${
                       active ? 'text-[#050A14]' : 'text-[#B0C4DE] hover:text-[#F8F9FA]'
                     }`}
                   >
@@ -68,7 +68,7 @@ export function Skills() {
           </Reveal>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {visibleSkills.map((skill, index) => {
             const Icon = getSkillIcon(skill.category);
             const direction = index % 3 === 0 ? 'left' : index % 3 === 2 ? 'right' : 'up';
@@ -81,7 +81,7 @@ export function Skills() {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Reveal direction={direction} delay={index * 0.05} className="h-full">
-                  <TechCard className="h-full p-6">
+                  <TechCard className="h-full p-5 sm:p-6">
                     <div className="flex items-center justify-between">
                       <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
                         <Icon className="h-5 w-5" />

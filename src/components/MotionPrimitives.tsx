@@ -13,12 +13,13 @@ export function Reveal({
   children,
   delay = 0,
   className = '',
-  yOffset = 30,
+  yOffset = 24,
   direction = 'up',
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [settled, setSettled] = useState(false);
+  const isSmallScreen = typeof window !== 'undefined' && window.innerWidth < 768;
 
   useEffect(() => {
     const el = ref.current;
@@ -33,21 +34,24 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const hOffset = isSmallScreen ? 16 : 48;
+  const vOffset = isSmallScreen ? 16 : yOffset;
+
   const hiddenTransform =
     direction === 'left'
-      ? 'translate3d(-48px, 0, 0) scale(0.98)'
+      ? `translate3d(-${hOffset}px, 0, 0) scale(0.98)`
       : direction === 'right'
-        ? 'translate3d(48px, 0, 0) scale(0.98)'
+        ? `translate3d(${hOffset}px, 0, 0) scale(0.98)`
         : direction === 'scale'
-          ? 'translate3d(0, 16px, 0) scale(0.94)'
-          : `translate3d(0, ${yOffset}px, 0) scale(0.98)`;
+          ? 'translate3d(0, 14px, 0) scale(0.95)'
+          : `translate3d(0, ${vOffset}px, 0) scale(0.98)`;
 
   return (
     <div
@@ -57,9 +61,9 @@ export function Reveal({
         opacity: visible ? 1 : 0,
         transform: visible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
         transitionProperty: 'transform, opacity',
-        transitionDuration: '1000ms',
+        transitionDuration: isSmallScreen ? '700ms' : '1000ms',
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        transitionDelay: `${Math.round(delay * 1000)}ms`,
+        transitionDelay: `${Math.round((isSmallScreen ? delay * 0.6 : delay) * 1000)}ms`,
         willChange: settled ? 'auto' : 'transform, opacity',
       }}
       className={className}
@@ -100,8 +104,8 @@ export function SectionHeader({
   }, []);
 
   return (
-    <div ref={lineRef} className="mb-12 md:mb-16 max-w-2xl">
-      <div className="inline-flex items-center gap-3 mb-3">
+    <div ref={lineRef} className="mb-9 sm:mb-12 md:mb-16 max-w-2xl">
+      <div className="inline-flex items-center gap-3 mb-2.5 sm:mb-3">
         <span className="h-1.5 w-1.5 rounded-full bg-[#FFB703] shadow-[0_0_8px_rgba(255,183,3,0.9)]" />
         <span
           style={{
@@ -109,7 +113,7 @@ export function SectionHeader({
             transformOrigin: 'left',
             transition: 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="h-px w-10 bg-gradient-to-r from-[#FFB703] to-[#B0C4DE]/60"
+          className="h-px w-8 sm:w-10 bg-gradient-to-r from-[#FFB703] to-[#B0C4DE]/60"
         />
         <Reveal direction="left" delay={0.08}>
           <span className="text-xs font-medium uppercase tracking-[0.22em] text-[#FFB703]">
@@ -118,13 +122,13 @@ export function SectionHeader({
         </Reveal>
       </div>
       <Reveal direction="up" delay={0.12}>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#F8F9FA]">
+        <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#F8F9FA]">
           {title}
         </h2>
       </Reveal>
       {description && (
         <Reveal direction="up" delay={0.2}>
-          <p className="mt-4 text-base sm:text-lg text-[#B0C4DE] leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-[#B0C4DE] leading-relaxed">
             {description}
           </p>
         </Reveal>
@@ -232,9 +236,9 @@ export function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: position.x, y: position.y }}
-      whileTap={{ scale: 0.96 }}
+      whileTap={{ scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20, mass: 0.5 }}
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB703] ${baseStyles} ${className}`}
+      className={`inline-flex min-h-[48px] sm:min-h-0 w-full sm:w-auto items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB703] ${baseStyles} ${className}`}
     >
       {children}
     </motion.div>
@@ -242,14 +246,14 @@ export function MagneticButton({
 
   if (href) {
     return (
-      <a href={href} className="inline-block focus:outline-none">
+      <a href={href} className="inline-block w-full sm:w-auto focus:outline-none">
         {content}
       </a>
     );
   }
 
   return (
-    <button type="button" onClick={onClick} className="inline-block focus:outline-none">
+    <button type="button" onClick={onClick} className="inline-block w-full sm:w-auto focus:outline-none">
       {content}
     </button>
   );

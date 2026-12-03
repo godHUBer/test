@@ -18,7 +18,7 @@ function getAchievementIcon(id: AchievementItem['id']) {
 
 export function Achievements() {
   return (
-    <section id="achievements" className="relative py-24 md:py-32 px-6">
+    <section id="achievements" className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="Achievements"
@@ -26,13 +26,13 @@ export function Achievements() {
           description="Milestones across competitive badminton, academic essay writing, and creative expression."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {portfolioData.achievements.map((item, index) => {
             const Icon = getAchievementIcon(item.id);
             const direction = index % 2 === 0 ? 'left' : 'right';
             return (
               <Reveal key={item.id} direction={direction} delay={index * 0.08}>
-                <TechCard className="h-full p-6 sm:p-7">
+                <TechCard className="h-full p-5 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
                     <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
                       <Icon className="h-5 w-5" />

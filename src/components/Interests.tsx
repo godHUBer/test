@@ -12,20 +12,20 @@ const iconMap: Record<InterestItem['iconName'], typeof BrainCircuit> = {
 
 export function Interests() {
   return (
-    <section id="interests" className="relative py-24 md:py-32 px-6">
+    <section id="interests" className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="Interests"
           title="What drives my curiosity."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {portfolioData.interests.map((interest, index) => {
             const Icon = iconMap[interest.iconName];
             const direction = index % 3 === 0 ? 'left' : index % 3 === 2 ? 'right' : 'up';
             return (
               <Reveal key={interest.title} direction={direction} delay={index * 0.07}>
-                <TechCard className="h-full p-6">
+                <TechCard className="h-full p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5">
                       <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
