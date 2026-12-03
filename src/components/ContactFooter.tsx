@@ -1,6 +1,6 @@
 import { ArrowUpRight, Github, Globe, Linkedin, Mail } from 'lucide-react';
 import { portfolioData, SocialLink } from '../data/portfolio';
-import { Reveal, SectionHeader } from './MotionPrimitives';
+import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
 
 function getSocialIcon(platform: SocialLink['platform']) {
   switch (platform) {
@@ -31,30 +31,33 @@ export function ContactFooter() {
             {portfolioData.contact.links.map((link, index) => {
               const Icon = getSocialIcon(link.platform);
               const isExternal = link.href.startsWith('http');
+              const direction = index % 2 === 0 ? 'left' : 'right';
               return (
-                <Reveal key={link.label} delay={index * 0.06}>
-                  <a
-                    href={link.href}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noreferrer' : undefined}
-                    className="glass-panel group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:border-blue-400/40 hover:bg-white/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-blue-400">
-                        <Icon className="h-5 w-5" />
+                <Reveal key={link.label} direction={direction} delay={index * 0.07}>
+                  <TechCard className="h-full">
+                    <a
+                      href={link.href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noreferrer' : undefined}
+                      className="flex h-full flex-col justify-between p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB703]"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 text-[#B0C4DE]/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#FFB703]" />
                       </div>
-                      <ArrowUpRight className="h-4 w-4 text-gray-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-400" />
-                    </div>
 
-                    <div className="mt-6">
-                      <p className="font-display text-base font-semibold text-[#f4f3ef]">
-                        {link.label}
-                      </p>
-                      <p className="mt-1 text-xs text-gray-400 truncate">
-                        {link.handlePlaceholder}
-                      </p>
-                    </div>
-                  </a>
+                      <div className="mt-6">
+                        <p className="font-display text-base font-semibold text-[#F8F9FA] transition-colors group-hover:text-[#FFB703]">
+                          {link.label}
+                        </p>
+                        <p className="mt-1 text-xs text-[#B0C4DE] truncate">
+                          {link.handlePlaceholder}
+                        </p>
+                      </div>
+                    </a>
+                  </TechCard>
                 </Reveal>
               );
             })}
@@ -62,10 +65,13 @@ export function ContactFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-white/[0.06] py-8 px-6">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <p>
-            © {new Date().getFullYear()} {portfolioData.identity.name}. All rights reserved.
+      <footer className="border-t border-slate-300/15 bg-[#050A14]/80 backdrop-blur-sm py-8 px-6">
+        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B0C4DE]/80">
+          <p className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FFB703]" />
+            <span>
+              © {new Date().getFullYear()} {portfolioData.identity.name}. All rights reserved.
+            </span>
           </p>
           <p>{portfolioData.identity.availabilityNote}</p>
         </div>

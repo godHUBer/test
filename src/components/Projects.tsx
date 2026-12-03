@@ -1,6 +1,7 @@
+import { motion } from 'framer-motion';
 import { ExternalLink, FolderGit2, Layers } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
-import { Reveal, SectionHeader } from './MotionPrimitives';
+import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
 
 export function Projects() {
   const { projects } = portfolioData;
@@ -15,42 +16,70 @@ export function Projects() {
         />
 
         {projects.length === 0 ? (
-          <Reveal>
-            <div className="glass-panel rounded-2xl p-10 sm:p-14 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-blue-400 mb-5">
-                <Layers className="h-6 w-6" />
+          <Reveal direction="scale">
+            <TechCard className="p-10 sm:p-14 text-center">
+              {/* Animated celestial radar / orbital beacon */}
+              <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ scale: [0.9, 1.35], opacity: [0.5, 0] }}
+                  transition={{ repeat: Infinity, duration: 2.8, ease: 'easeOut' }}
+                  className="absolute inset-0 rounded-full border border-[#FFB703]/50"
+                />
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 14, ease: 'linear' }}
+                  className="absolute inset-1 rounded-full border border-dashed border-[#B0C4DE]/35"
+                >
+                  <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#FFB703]" />
+                </motion.div>
+
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-300/20 bg-[#050A14]/70 text-[#FFB703] transition-transform duration-300 group-hover:scale-110">
+                  <Layers className="h-6 w-6" />
+                </div>
               </div>
-              <h3 className="font-display text-2xl font-semibold text-[#f4f3ef]">
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FFB703]/30 bg-[#FFB703]/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#FFB703] mb-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FFB703] animate-pulse" />
+                <span>In Development</span>
+              </div>
+
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#F8F9FA]">
                 Projects coming soon
               </h3>
-              <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base text-gray-400 leading-relaxed">
+              <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base text-[#B0C4DE] leading-relaxed">
                 Real projects will be showcased here as they are completed. Add entries to{' '}
-                <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-xs text-blue-300">
+                <code className="rounded bg-[#050A14]/70 px-1.5 py-0.5 text-xs text-[#FFB703]">
                   portfolioData.projects
                 </code>{' '}
                 in{' '}
-                <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-xs text-blue-300">
+                <code className="rounded bg-[#050A14]/70 px-1.5 py-0.5 text-xs text-[#FFB703]">
                   src/data/portfolio.ts
                 </code>{' '}
                 to populate this section automatically.
               </p>
-            </div>
+            </TechCard>
           </Reveal>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {projects.map((project, index) => (
-              <Reveal key={project.id} delay={index * 0.08}>
-                <div className="glass-panel h-full rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+              <Reveal
+                key={project.id}
+                direction={index % 2 === 0 ? 'left' : 'right'}
+                delay={index * 0.08}
+              >
+                <TechCard className="h-full p-6 sm:p-7 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between">
-                      <FolderGit2 className="h-5 w-5 text-blue-400" />
+                      <FolderGit2 className="h-5 w-5 text-[#FFB703]" />
                       <div className="flex items-center gap-3">
                         {project.repoUrl && (
                           <a
                             href={project.repoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-xs text-gray-400 hover:text-white inline-flex items-center gap-1"
+                            className="text-xs text-[#B0C4DE] hover:text-[#F8F9FA] inline-flex items-center gap-1"
                           >
                             Code <ExternalLink className="h-3.5 w-3.5" />
                           </a>
@@ -60,17 +89,17 @@ export function Projects() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-xs text-blue-400 hover:text-blue-300 inline-flex items-center gap-1"
+                            className="text-xs text-[#FFB703] hover:text-[#F8F9FA] inline-flex items-center gap-1"
                           >
                             Live <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         )}
                       </div>
                     </div>
-                    <h3 className="mt-4 font-display text-xl font-semibold text-[#f4f3ef]">
+                    <h3 className="mt-4 font-display text-xl font-semibold text-[#F8F9FA]">
                       {project.title}
                     </h3>
-                    <p className="mt-2 text-sm text-gray-400 leading-relaxed">
+                    <p className="mt-2 text-sm text-[#B0C4DE] leading-relaxed">
                       {project.summary}
                     </p>
                   </div>
@@ -79,13 +108,13 @@ export function Projects() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-gray-300"
+                        className="rounded-full border border-slate-300/15 bg-[#050A14]/50 px-3 py-1 text-xs text-[#B0C4DE]"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                </div>
+                </TechCard>
               </Reveal>
             ))}
           </div>

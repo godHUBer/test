@@ -1,11 +1,22 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
-import { Reveal, SectionHeader } from './MotionPrimitives';
+import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
 
 export function Education() {
   const [activeId, setActiveId] = useState<string>(portfolioData.education[0].id);
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 78%', 'end 65%'],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    restDelta: 0.001,
+  });
 
   return (
     <section id="education" className="relative py-24 md:py-32 px-6">
@@ -16,57 +27,72 @@ export function Education() {
           description="A progression from CBSE schooling and open secondary education to vocational computing and specialized Artificial Intelligence studies."
         />
 
-        <div className="relative pl-6 sm:pl-10 border-l border-white/10 space-y-6">
+        <div ref={timelineRef} className="relative pl-6 sm:pl-10 space-y-6">
+          {/* Static dim track */}
+          <div
+            aria-hidden="true"
+            className="absolute left-0 top-2 bottom-2 w-px bg-slate-300/15"
+          />
+
+          {/* Scroll-driven animated timeline laser */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScaleY, originY: 0 }}
+            className="absolute left-0 top-2 bottom-2 w-[2px] -translate-x-[0.5px] bg-gradient-to-b from-[#FFB703] via-[#B0C4DE] to-[#FFB703]/40 shadow-[0_0_12px_rgba(255,183,3,0.6)]"
+          />
+
           {portfolioData.education.map((item, index) => {
             const isActive = activeId === item.id;
+            const isCurrent = item.status === 'Current';
             return (
-              <Reveal key={item.id} delay={index * 0.08}>
-                <motion.div
-                  onClick={() => setActiveId(item.id)}
-                  whileHover={{ x: 4 }}
-                  transition={{ duration: 0.2 }}
-                  className={`relative cursor-pointer rounded-2xl p-6 sm:p-7 transition-all duration-300 ${
-                    isActive
-                      ? 'glass-panel border-blue-400/35 shadow-[0_0_40px_rgba(59,130,246,0.08)]'
-                      : 'border border-white/[0.06] bg-white/[0.015] hover:bg-white/[0.03]'
-                  }`}
-                >
+              <Reveal key={item.id} direction="right" delay={index * 0.08}>
+                <div className="relative" onClick={() => setActiveId(item.id)}>
                   {/* Timeline node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[31px] sm:-left-[47px] top-8 flex h-4 w-4 items-center justify-center rounded-full border transition-colors ${
+                    className={`absolute -left-[31px] sm:-left-[47px] top-8 flex h-4 w-4 items-center justify-center rounded-full border transition-all duration-300 ${
                       isActive
-                        ? 'border-blue-400 bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.8)]'
-                        : 'border-white/25 bg-[#07080d]'
+                        ? 'border-[#FFB703] bg-[#FFB703] scale-110 shadow-[0_0_14px_rgba(255,183,3,0.85)]'
+                        : 'border-slate-300/40 bg-[#050A14]'
                     }`}
-                  />
+                  >
+                    {isCurrent && (
+                      <span className="absolute inset-0 rounded-full bg-[#FFB703]/60 animate-ping" />
+                    )}
+                  </span>
 
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <GraduationCap className="h-4 w-4 text-blue-400" />
-                        <span className="text-xs font-medium uppercase tracking-[0.16em] text-blue-400">
-                          {item.status}
-                        </span>
+                  <TechCard
+                    className={`cursor-pointer p-6 sm:p-7 ${
+                      isActive ? 'border-[#FFB703]/50' : ''
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <div className="flex items-center gap-2.5">
+                          <GraduationCap className="h-4 w-4 text-[#FFB703]" />
+                          <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#FFB703]">
+                            {item.status}
+                          </span>
+                        </div>
+                        <h3 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#F8F9FA]">
+                          {item.program}
+                        </h3>
+                        <p className="mt-1 text-sm sm:text-base text-[#F8F9FA]/90">
+                          {item.institution} ·{' '}
+                          <span className="text-[#B0C4DE]">{item.boardOrDetails}</span>
+                        </p>
                       </div>
-                      <h3 className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#f4f3ef]">
-                        {item.program}
-                      </h3>
-                      <p className="mt-1 text-sm sm:text-base text-gray-300">
-                        {item.institution} ·{' '}
-                        <span className="text-gray-400">{item.boardOrDetails}</span>
-                      </p>
+
+                      <span className="rounded-full border border-slate-300/15 bg-[#050A14]/60 px-3 py-1 text-xs text-[#B0C4DE]">
+                        {item.timeframePlaceholder}
+                      </span>
                     </div>
 
-                    <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-gray-400">
-                      {item.timeframePlaceholder}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-sm sm:text-base text-gray-400 leading-relaxed">
-                    {item.description}
-                  </p>
-                </motion.div>
+                    <p className="mt-4 text-sm sm:text-base text-[#B0C4DE] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </TechCard>
+                </div>
               </Reveal>
             );
           })}

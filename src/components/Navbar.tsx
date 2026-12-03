@@ -3,50 +3,88 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Education', href: '#education' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Education', href: '#education', id: 'education' },
+  { label: 'Skills', href: '#skills', id: 'skills' },
+  { label: 'Achievements', href: '#achievements', id: 'achievements' },
+  { label: 'Interests', href: '#interests', id: 'interests' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+
+    const sections = navLinks
+      .map((l) => document.getElementById(l.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -45% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#07080d]/80 backdrop-blur-xl border-b border-white/[0.06] py-3.5'
+          ? 'bg-[#0D1B2A]/80 backdrop-blur-sm border-b border-slate-300/15 py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
         <a
           href="#hero"
-          className="font-display text-lg font-semibold tracking-tight text-[#f4f3ef] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+          className="group flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-[#F8F9FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB703] rounded"
         >
-          MK<span className="text-blue-400">.</span>
+          <span className="h-2 w-2 rounded-full bg-[#FFB703] transition-transform duration-300 group-hover:scale-125" />
+          <span>
+            MK<span className="text-[#FFB703]">.</span>
+          </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-gray-400 transition-colors hover:text-[#f4f3ef] focus:outline-none focus-visible:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-2">
+          {navLinks.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`relative px-3.5 py-1.5 text-sm transition-colors rounded-full focus:outline-none focus-visible:text-[#F8F9FA] ${
+                  isActive ? 'text-[#F8F9FA]' : 'text-[#B0C4DE] hover:text-[#FFB703]'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="active-nav-pill"
+                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    className="absolute inset-0 -z-10 rounded-full border border-[#FFB703]/40 bg-[#FFB703]/10"
+                  />
+                )}
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <button
@@ -54,7 +92,7 @@ export function Navbar() {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-200 hover:bg-white/[0.08]"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300/15 bg-[#0D1B2A]/80 backdrop-blur-sm text-[#F8F9FA] hover:border-[#FFB703]/45"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -68,15 +106,19 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
             aria-label="Mobile Navigation"
-            className="md:hidden overflow-hidden border-b border-white/[0.08] bg-[#07080d]/95 backdrop-blur-xl"
+            className="md:hidden overflow-hidden border-b border-slate-300/15 bg-[#0D1B2A]/95 backdrop-blur-sm"
           >
-            <div className="flex flex-col px-6 py-4 space-y-3">
+            <div className="flex flex-col px-6 py-4 space-y-2">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2 text-base text-gray-300 hover:text-white transition-colors"
+                  className={`py-2 px-3 rounded-lg text-base transition-colors ${
+                    activeId === link.id
+                      ? 'bg-[#FFB703]/10 text-[#FFB703]'
+                      : 'text-[#B0C4DE] hover:text-[#FFB703]'
+                  }`}
                 >
                   {link.label}
                 </a>

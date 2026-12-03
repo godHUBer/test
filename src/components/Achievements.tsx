@@ -1,7 +1,6 @@
-import { motion } from 'framer-motion';
 import { Award, Medal, Palette, PenTool } from 'lucide-react';
 import { portfolioData, AchievementItem } from '../data/portfolio';
-import { Reveal, SectionHeader } from './MotionPrimitives';
+import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
 
 function getAchievementIcon(id: AchievementItem['id']) {
   switch (id) {
@@ -30,32 +29,36 @@ export function Achievements() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {portfolioData.achievements.map((item, index) => {
             const Icon = getAchievementIcon(item.id);
+            const direction = index % 2 === 0 ? 'left' : 'right';
             return (
-              <Reveal key={item.id} delay={index * 0.08}>
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.25 }}
-                  className="glass-panel group h-full rounded-2xl p-6 sm:p-7 transition-colors duration-300 hover:border-violet-400/35"
-                >
+              <Reveal key={item.id} direction={direction} delay={index * 0.08}>
+                <TechCard className="h-full p-6 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-violet-400 transition-transform duration-300 group-hover:scale-105">
+                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full border border-violet-400/25 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
-                      {item.highlight}
-                    </span>
+
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-display text-xs text-[#B0C4DE]/45">
+                        0{index + 1}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFB703]/35 bg-[#FFB703]/10 px-3 py-1 text-xs font-medium text-[#FFB703]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FFB703] group-hover:animate-ping" />
+                        {item.highlight}
+                      </span>
+                    </div>
                   </div>
 
-                  <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gray-500">
+                  <p className="mt-5 text-xs uppercase tracking-[0.16em] text-[#B0C4DE]/70">
                     {item.category}
                   </p>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#f4f3ef]">
+                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#F8F9FA] transition-colors group-hover:text-[#FFB703]">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base text-[#B0C4DE] leading-relaxed">
                     {item.description}
                   </p>
-                </motion.div>
+                </TechCard>
               </Reveal>
             );
           })}

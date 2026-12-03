@@ -4,10 +4,9 @@
 
 @layer base {
   html {
-    background-color: #07080d;
-    color: #f4f3ef;
+    background-color: #050A14;
+    color: #B0C4DE;
     font-family: 'Inter', system-ui, sans-serif;
-    scroll-behavior: smooth;
   }
 
   h1,
@@ -16,40 +15,164 @@
   h4,
   .font-display {
     font-family: 'Space Grotesk', system-ui, sans-serif;
+    color: #F8F9FA;
   }
 
-  /* Custom subtle scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #07080d;
+    background: #050A14;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1f2436;
+    background: #1b2d45;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3b82f6;
+    background: #FFB703;
   }
 }
 
 @layer utilities {
   .glass-panel {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.04) 0%,
-      rgba(255, 255, 255, 0.015) 100%
-    );
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(13, 27, 42, 0.8);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(203, 213, 225, 0.15);
   }
 
-  .text-gradient-accent {
-    background: linear-gradient(135deg, #f4f3ef 0%, #93c5fd 55%, #a78bfa 100%);
+  .text-gradient-moon {
+    background: linear-gradient(135deg, #F8F9FA 0%, #B0C4DE 60%, #778DA9 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-25deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  35% {
+    transform: translate3d(-420px, 195px, 0) rotate(-25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-420px, 195px, 0) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes moonFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-3px, -7px, 0);
+  }
+}
+
+@keyframes moonGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes moonWisp {
+  0% {
+    transform: translate3d(-28%, 0, 0);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate3d(24%, -3px, 0);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(-28%, 0, 0);
+    opacity: 0.12;
+  }
+}
+
+@keyframes moonShimmer {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(180deg);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+    opacity: 0.16;
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 3.4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.animate-shooting-star {
+  animation: shootingStar var(--shoot-duration, 9s) ease-out infinite;
+  animation-delay: var(--shoot-delay, 2s);
+}
+
+.animate-mist {
+  animation: mistDrift 28s ease-in-out infinite;
+}
+
+.animate-mist-slow {
+  animation: mistDrift 40s ease-in-out infinite reverse;
+}
+
+.animate-moon-float {
+  animation: moonFloat 16s ease-in-out infinite;
+}
+
+.animate-moon-glow {
+  animation: moonGlow 9s ease-in-out infinite;
+}
+
+.animate-moon-wisp {
+  animation: moonWisp 20s ease-in-out infinite;
+}
+
+.animate-moon-shimmer {
+  animation: moonShimmer 48s linear infinite;
 }

@@ -1,7 +1,6 @@
-import { motion } from 'framer-motion';
 import { BrainCircuit, Code2, Palette, Sparkles, Trophy } from 'lucide-react';
 import { portfolioData, InterestItem } from '../data/portfolio';
-import { Reveal, SectionHeader } from './MotionPrimitives';
+import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
 
 const iconMap: Record<InterestItem['iconName'], typeof BrainCircuit> = {
   BrainCircuit,
@@ -23,30 +22,33 @@ export function Interests() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {portfolioData.interests.map((interest, index) => {
             const Icon = iconMap[interest.iconName];
+            const direction = index % 3 === 0 ? 'left' : index % 3 === 2 ? 'right' : 'up';
             return (
-              <Reveal key={interest.title} delay={index * 0.06}>
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.25 }}
-                  className="glass-panel group h-full rounded-2xl p-6 transition-colors duration-300 hover:border-blue-400/35"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-blue-400 group-hover:text-violet-400 transition-colors">
-                      <Icon className="h-5 w-5" />
+              <Reveal key={interest.title} direction={direction} delay={index * 0.07}>
+                <TechCard className="h-full p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span className="text-[11px] uppercase tracking-[0.16em] text-[#B0C4DE]/70">
+                          {interest.subtitle}
+                        </span>
+                        <h3 className="font-display text-lg font-semibold text-[#F8F9FA] transition-colors group-hover:text-[#FFB703]">
+                          {interest.title}
+                        </h3>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-[11px] uppercase tracking-[0.16em] text-gray-500">
-                        {interest.subtitle}
-                      </span>
-                      <h3 className="font-display text-lg font-semibold text-[#f4f3ef]">
-                        {interest.title}
-                      </h3>
-                    </div>
+
+                    <span className="font-display text-xs text-[#B0C4DE]/35 group-hover:text-[#FFB703]/70 transition-colors">
+                      0{index + 1}
+                    </span>
                   </div>
-                  <p className="mt-4 text-sm text-gray-400 leading-relaxed">
+                  <p className="mt-4 text-sm text-[#B0C4DE] leading-relaxed">
                     {interest.description}
                   </p>
-                </motion.div>
+                </TechCard>
               </Reveal>
             );
           })}
