@@ -34,8 +34,9 @@ export function Achievements() {
               <Reveal key={item.id} direction={direction} delay={index * 0.08}>
                 <TechCard className="h-full p-5 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
-                      <Icon className="h-5 w-5" />
+                    <div className="coin" aria-hidden="true">
+                      <span className="coin-face coin-front"><Icon className="h-5 w-5" /></span>
+                      <span className="coin-face coin-back">0{index + 1}</span>
                     </div>
 
                     <div className="flex items-center gap-2.5">

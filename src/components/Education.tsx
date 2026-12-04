@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
@@ -12,6 +12,7 @@ export function Education() {
     target: timelineRef,
     offset: ['start 78%', 'end 65%'],
   });
+  const cometTop = useTransform(scrollYProgress, [0, 1], ['1%', '97%']);
   const lineScaleY = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 24,
@@ -41,12 +42,15 @@ export function Education() {
             className="absolute left-0 top-2 bottom-2 w-[2px] -translate-x-[0.5px] bg-gradient-to-b from-[#FFB703] via-[#B0C4DE] to-[#FFB703]/40 shadow-[0_0_12px_rgba(255,183,3,0.6)]"
           />
 
+          {/* Travelling comet head riding the timeline as you scroll */}
+          <motion.span aria-hidden="true" style={{ top: cometTop }} className="absolute -left-[7px] z-10 h-3.5 w-3.5 rounded-full bg-[#FFE27A] shadow-[0_0_16px_4px_rgba(255,183,3,0.65)]" />
+
           {portfolioData.education.map((item, index) => {
             const isActive = activeId === item.id;
             const isCurrent = item.status === 'Current';
             return (
               <Reveal key={item.id} direction="right" delay={index * 0.08}>
-                <div className="relative" onClick={() => setActiveId(item.id)}>
+                <div className="edu-swing relative" onClick={() => setActiveId(item.id)}>
                   {/* Timeline node */}
                   <span
                     aria-hidden="true"

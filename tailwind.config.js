@@ -6,7 +6,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        display: ['Clash Display', 'Space Grotesk', 'system-ui', 'sans-serif'],
       },
       colors: {
         canvas: '#050A14',

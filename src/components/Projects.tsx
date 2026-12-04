@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, FolderGit2, Layers } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
@@ -17,7 +18,10 @@ export function Projects() {
 
         {projects.length === 0 ? (
           <Reveal direction="scale">
-            <TechCard className="p-8 sm:p-14 text-center">
+           <div className="deck-stage relative">
+            <span className="deck-ghost deck-ghost-l" aria-hidden="true" />
+            <span className="deck-ghost deck-ghost-r" aria-hidden="true" />
+            <TechCard className="relative p-8 sm:p-14 text-center">
               {/* Animated celestial radar / orbital beacon */}
               <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
                 <motion.span
@@ -60,15 +64,17 @@ export function Projects() {
                 to populate this section automatically.
               </p>
             </TechCard>
+           </div>
           </Reveal>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="project-deck grid grid-cols-1 md:grid-cols-2 gap-6">
             {projects.map((project, index) => (
               <Reveal
                 key={project.id}
                 direction={index % 2 === 0 ? 'left' : 'right'}
                 delay={index * 0.08}
               >
+                <div className="deck-card" style={{ '--deck-rot': `${(index % 2 === 0 ? -1 : 1) * 1.6}deg` } as CSSProperties}>
                 <TechCard className="h-full p-6 sm:p-7 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between">
@@ -115,6 +121,7 @@ export function Projects() {
                     ))}
                   </div>
                 </TechCard>
+                </div>
               </Reveal>
             ))}
           </div>
