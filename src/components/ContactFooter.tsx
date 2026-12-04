@@ -1,3 +1,4 @@
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Github, Globe, Linkedin, Mail } from 'lucide-react';
 import { portfolioData, SocialLink } from '../data/portfolio';
 import { Reveal, SectionHeader, TechCard } from './MotionPrimitives';
@@ -17,6 +18,9 @@ function getSocialIcon(platform: SocialLink['platform']) {
 }
 
 export function ContactFooter() {
+  const { scrollYProgress } = useScroll();
+  const portalRotate = useTransform(scrollYProgress, [0.82, 1], [0, 170]);
+  const portalOpacity = useTransform(scrollYProgress, [0.82, 0.95, 1], [0.25, 0.8, 1]);
   return (
     <>
       <section id="contact" className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6">
@@ -65,7 +69,11 @@ export function ContactFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-300/15 bg-[#050A14]/90 pt-8 pb-24 md:pb-8 px-4 sm:px-6">
+      <footer className="relative overflow-hidden border-t border-slate-300/15 bg-[#050A14]/90 pt-8 pb-24 md:pb-8 px-4 sm:px-6">
+        {/* Footer portal: horizon ring that spins up as you reach the page end */}
+        <motion.div aria-hidden="true" style={{ rotate: portalRotate, opacity: portalOpacity }} className="portal-orbit pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2">
+          <div className="portal-ring"><span /><span /><span /></div>
+        </motion.div>
         <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left text-xs text-[#B0C4DE]/80">
           <p className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FFB703]" />

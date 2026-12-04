@@ -26,6 +26,9 @@ export function About() {
 
               {/* Orbiting ring around avatar placeholder */}
               <div className="relative mb-6 flex h-28 w-28 items-center justify-center">
+                <span className="holo-ring" aria-hidden="true" />
+                <span className="holo-ring holo-ring-rev" aria-hidden="true" />
+                <span className="holo-scan" aria-hidden="true" />
                 <motion.div
                   aria-hidden="true"
                   animate={{ rotate: 360 }}
@@ -57,7 +60,7 @@ export function About() {
           {/* Editorial Narrative */}
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             {portfolioData.about.paragraphs.map((paragraph, index) => (
-              <Reveal key={index} direction="right" delay={index * 0.1}>
+              <Reveal key={index} direction="roll" delay={index * 0.1}>
                 <p className="text-[15px] sm:text-lg text-[#B0C4DE] leading-relaxed font-light">
                   {paragraph}
                 </p>

@@ -19,6 +19,7 @@ function getSkillIcon(category: SkillItem['category']) {
   }
 }
 
+
 export function Skills() {
   const [filter, setFilter] = useState<SkillFilter>('All');
 
@@ -70,8 +71,8 @@ export function Skills() {
 
         <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {visibleSkills.map((skill, index) => {
-            const Icon = getSkillIcon(skill.category);
             const direction = index % 3 === 0 ? 'left' : index % 3 === 2 ? 'right' : 'up';
+            const Icon = getSkillIcon(skill.category);
             return (
               <motion.div
                 layout
@@ -80,33 +81,21 @@ export function Skills() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Reveal direction={direction} delay={index * 0.05} className="h-full">
+<Reveal direction={direction} delay={index * 0.05} className="h-full">
                   <TechCard className="h-full p-5 sm:p-6">
                     <div className="flex items-center justify-between">
                       <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300/15 bg-[#050A14]/60 text-[#B0C4DE] transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:text-[#FFB703] group-hover:border-[#FFB703]/45">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="rounded-full border border-slate-300/10 bg-[#050A14]/40 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#B0C4DE]/80">
-                        {skill.category}
-                      </span>
+                      <span className="rounded-full border border-slate-300/10 bg-[#050A14]/40 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#B0C4DE]/80">{skill.category}</span>
                     </div>
-
-                    <h3 className="mt-5 font-display text-xl font-semibold text-[#F8F9FA] transition-colors group-hover:text-[#FFB703]">
-                      {skill.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-[#B0C4DE] leading-relaxed">
-                      {skill.focus}
-                    </p>
-
+                    <h3 className="mt-5 font-display text-xl font-semibold text-[#F8F9FA] transition-colors group-hover:text-[#FFB703]">{skill.name}</h3>
+                    <p className="mt-2 text-sm text-[#B0C4DE] leading-relaxed">{skill.focus}</p>
                     <div className="mt-5 pt-4 border-t border-slate-300/10 flex items-center justify-between text-xs text-[#B0C4DE]/75">
                       <span className="inline-flex items-center gap-2">
-                        <Terminal className="h-3.5 w-3.5 text-[#FFB703]/85" />
-                        <span>Core familiarity</span>
+                        <Terminal className="h-3.5 w-3.5 text-[#FFB703]/85" /><span>Core familiarity</span>
                       </span>
-                      <span className="flex items-center gap-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#FFB703]/80 group-hover:animate-ping" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#B0C4DE]/50" />
-                      </span>
+                      <span className="eq-bars" aria-hidden="true"><span /><span /><span /><span /><span /></span>
                     </div>
                   </TechCard>
                 </Reveal>

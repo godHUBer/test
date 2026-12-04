@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 import { CinematicIntro } from './components/CinematicIntro';
-import { CustomCursor } from './components/CustomCursor';
 import { HighTechHUD } from './components/HighTechHUD';
 import { MobileDock } from './components/MobileDock';
 import { NightSkyBackground } from './components/NightSkyBackground';
-import { TouchParticleField } from './components/TouchParticleField';
+import { ScrollWarp } from './components/ScrollWarp';
+import { Constellation } from './components/Constellation';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -19,17 +19,26 @@ import { ContactFooter } from './components/ContactFooter';
 export function App() {
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.14,
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 1.05,
+      wheelMultiplier: 0.95,
     });
 
     let rafId = 0;
+    let rafRunning = false;
     function raf(time: number) {
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     }
-    rafId = requestAnimationFrame(raf);
+    const startRaf = () => {
+      if (rafRunning || document.hidden) return;
+      rafRunning = true;
+      rafId = requestAnimationFrame(raf);
+    };
+    const stopRaf = () => { cancelAnimationFrame(rafId); rafRunning = false; };
+    const onVisibility = () => (document.hidden ? stopRaf() : startRaf());
+    document.addEventListener('visibilitychange', onVisibility);
+    startRaf();
 
     // Smooth anchor link navigation via Lenis
     const handleAnchorClick = (e: MouseEvent) => {
@@ -48,6 +57,7 @@ export function App() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
       document.removeEventListener('click', handleAnchorClick);
       lenis.destroy();
     };
@@ -57,9 +67,9 @@ export function App() {
     <div className="relative min-h-screen bg-[#050A14] text-[#B0C4DE] overflow-x-hidden">
       <CinematicIntro />
       <NightSkyBackground />
-      <TouchParticleField />
+      <Constellation />
+      <ScrollWarp />
       <HighTechHUD />
-      <CustomCursor />
       <Navbar />
       <MobileDock />
       <main className="relative z-10">

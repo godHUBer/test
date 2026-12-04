@@ -1,32 +1,55 @@
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { MagneticButton } from './MotionPrimitives';
 
+import { OrbitalScene } from './OrbitalScene';
+
 export function Hero() {
+  const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const magnetRaf = useRef(0);
+  const repelLetters = (clientX: number, clientY: number) => {
+    cancelAnimationFrame(magnetRaf.current);
+    magnetRaf.current = requestAnimationFrame(() => {
+      letterRefs.current.forEach((el) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const dx = r.left + r.width / 2 - clientX;
+        const dy = r.top + r.height / 2 - clientY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 110 && dist > 0.01) {
+          const f = (1 - dist / 110) * 16;
+          el.style.transform = `translate(${(dx / dist * f).toFixed(1)}px, ${(dy / dist * f).toFixed(1)}px) rotate(${(dx * 0.12).toFixed(1)}deg) scale(1.08)`;
+        } else {
+          el.style.transform = '';
+        }
+      });
+    });
+  };
+  const resetLetters = () => letterRefs.current.forEach((el) => { if (el) el.style.transform = ''; });
+  const scene = useRef<HTMLElement>(null);
+  const center = () => {
+    scene.current?.style.removeProperty('--pitch');
+    scene.current?.style.removeProperty('--yaw');
+  };
   return (
     <section
       id="hero"
+      ref={scene}
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'mouse') return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        event.currentTarget.style.setProperty('--pitch', `${y * -44}deg`);
+        event.currentTarget.style.setProperty('--yaw', `${x * 60}deg`);
+      }}
+      onPointerLeave={center}
+      onPointerCancel={center}
       className="relative flex min-h-[100dvh] sm:min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-24 pb-20 sm:pb-16"
     >
-      {/* Celestial Moon-Interface Orbital Rings */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, duration: 54, ease: 'linear' }}
-        className="pointer-events-none absolute h-[290px] w-[290px] sm:h-[600px] sm:w-[600px] rounded-full border border-dashed border-[#B0C4DE]/15"
-      >
-        <span className="absolute -top-1.5 left-1/2 h-2.5 w-2.5 sm:h-3 sm:w-3 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#FFFFFF_0%,#B0C4DE_70%,#778DA9_100%)] shadow-[0_0_12px_rgba(248,249,250,0.8)]" />
-      </motion.div>
-
-      <motion.div
-        aria-hidden="true"
-        animate={{ rotate: -360 }}
-        transition={{ repeat: Infinity, duration: 72, ease: 'linear' }}
-        className="pointer-events-none absolute h-[220px] w-[220px] sm:h-[460px] sm:w-[460px] rounded-full border border-[#FFB703]/15"
-      >
-        <span className="absolute top-1/2 -right-1 h-2 w-2 -translate-y-1/2 rounded-full bg-[#FFB703] shadow-[0_0_10px_rgba(255,183,3,0.9)]" />
-      </motion.div>
+      <OrbitalScene />
 
       {/* Soft moonlight halo directly behind MANAV */}
       <div
@@ -80,15 +103,15 @@ export function Hero() {
           />
 
           <h1 className="font-display text-[2.65rem] sm:text-7xl md:text-8xl lg:text-[7.5rem] font-bold tracking-[-0.04em] leading-[0.98]">
-            <span
-              className="relative inline-block bg-[radial-gradient(circle_at_38%_30%,#FFFFFF_0%,#E6EFF8_45%,#9DB4CE_85%,#6D839E_100%)] bg-clip-text text-transparent"
-              style={{
-                filter: 'drop-shadow(0 0 22px rgba(248, 249, 250, 0.28))',
-              }}
-            >
-              MANAV
-            </span>{' '}
-            <span className="text-gradient-moon">KALE</span>
+            <span className="hero-word" role="text" aria-label="Manav Kale" onPointerMove={(e) => repelLetters(e.clientX, e.clientY)} onPointerLeave={resetLetters}>
+              {'MANAV'.split('').map((ch, i) => (
+                <span key={i} ref={(el) => { letterRefs.current[i] = el; }} aria-hidden="true" className="hero-letter hero-letter-light" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>{ch}</span>
+              ))}
+              <span className="inline-block w-[0.35em]" aria-hidden="true" />
+              {'KALE'.split('').map((ch, i) => (
+                <span key={i} ref={(el) => { letterRefs.current[5 + i] = el; }} aria-hidden="true" className="hero-letter text-gradient-moon" style={{ animationDelay: `${0.55 + i * 0.07}s` }}>{ch}</span>
+              ))}
+            </span>
           </h1>
 
           {/* Moon-interface subtle degree / phase arc bar */}
